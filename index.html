@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Échecs — Menu Principal</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: 'Segoe UI', Arial, sans-serif; color: #f8fafc;
+      background-color: #090d1a;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px; position: relative; overflow-x: hidden;
+    }
+    .bg-overlay {
+      position: fixed; inset: 0;
+      background: radial-gradient(circle at 50% 15%, rgba(9, 13, 26, 0.55), rgba(7, 9, 18, 0.86));
+      z-index: 0; pointer-events: none;
+    }
+
+    .menu-card {
+      position: relative; z-index: 2;
+      max-width: 580px; width: 100%;
+      background: rgba(15, 23, 42, 0.84);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(251, 113, 133, 0.4);
+      border-radius: 18px; padding: 28px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(225, 29, 72, 0.22); border: 1px solid rgba(251, 113, 133, 0.45);
+      color: #fda4af; padding: 5px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 14px 0 6px; font-size: 32px; letter-spacing: 0.5px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    h1 span.accent {
+      background: linear-gradient(90deg, #fb7185, #facc15);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      margin: 0 0 20px; color: #cbd5e1; font-size: 13.5px; line-height: 1.5;
+    }
+
+    .grid-opts {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 520px) {
+      .grid-opts { grid-template-columns: 1fr; }
+    }
+
+    .opt-box {
+      background: rgba(2, 6, 23, 0.62);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px; padding: 12px 14px;
+    }
+    label {
+      display: block; font-size: 11.5px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.6px;
+      color: #fda4af; margin-bottom: 7px;
+    }
+    select {
+      width: 100%; padding: 9px 11px; border-radius: 8px;
+      background: #1e293b; color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+
+    .wp-box {
+      background: rgba(2, 6, 23, 0.62);
+      border: 1px solid rgba(251, 113, 133, 0.25);
+      border-radius: 12px; padding: 12px 14px;
+      margin-bottom: 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .wp-info { font-size: 12px; color: #e2e8f0; }
+    .wp-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .small-btn {
+      padding: 7px 11px; border-radius: 8px; font-size: 12px; font-weight: 800;
+      cursor: pointer; border: 1px solid rgba(251, 113, 133, 0.45);
+      background: rgba(225, 29, 72, 0.22); color: #fff;
+    }
+    .small-btn:hover { background: rgba(225, 29, 72, 0.35); }
+    .small-btn.ghost {
+      border-color: rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .launch-btn {
+      width: 100%; padding: 15px 22px; border: none; border-radius: 12px;
+      background: linear-gradient(90deg, #e11d48, #f43f5e, #f59e0b);
+      color: #fff; font-size: 17px; font-weight: 900; letter-spacing: 1px;
+      text-transform: uppercase; cursor: pointer;
+      box-shadow: 0 12px 28px rgba(225, 29, 72, 0.42);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .launch-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+    .foot-note {
+      margin-top: 14px; text-align: center; font-size: 12px; color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-overlay"></div>
+
+  <div class="menu-card">
+    <div class="tag">⛩️ ÉCHECS • ÉDITION NOCTURNE</div>
+    <h1>SHOGI &amp; <span class="accent">CHESS</span></h1>
+    <p class="subtitle">Choisis ton camp, le niveau de l'IA (réflexion 0.5s), ton fond d'écran, le plateau et le style des pièces.</p>
+
+    <div class="grid-opts">
+      <div class="opt-box">
+        <label for="cfg-side">Ta couleur</label>
+        <select id="cfg-side">
+          <option value="w">Blancs (tu commences)</option>
+          <option value="b">Noirs (l'IA commence)</option>
+        </select>
+      </div>
+
+      <div class="opt-box">
+        <label for="cfg-diff">Niveau de l'IA</label>
+        <select id="cfg-diff">
+          <option value="2">Facile (Profondeur 2)</option>
+          <option value="3" selected>Intermédiaire (Profondeur 3)</option>
+          <option value="4">Fort (Profondeur 4)</option>
+        </select>
+      </div>
+
+      <div class="opt-box">
+        <label for="cfg-board">Plateau personnalisé</label>
+        <select id="cfg-board">
+          <option value="sakura" selected>Sakura Nuit (Rose / Indigo)</option>
+          <option value="kuro">Kuro &amp; Or (Charbon / Doré)</option>
+          <option value="matcha">Matcha &amp; Pierre (Vert / Crème)</option>
+        </select>
+      </div>
+
+      <div class="opt-box">
+        <label for="cfg-pieces">Style des icônes</label>
+        <select id="cfg-pieces">
+          <option value="classic" selected>Pièces Échecs Classiques</option>
+          <option value="kanji">Emblèmes Kanji &amp; Sceaux</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="wp-box">
+      <div class="wp-info" id="wp-status">Fond d'écran : <strong>Dégradé Japonais</strong></div>
+      <div class="wp-btns">
+        <input type="file" id="wp-file" accept="image/*" style="display:none;" />
+        <button class="small-btn" id="wp-pick-btn">🖼️ Choisir une image</button>
+        <button class="small-btn ghost" id="wp-reset-btn">Défaut</button>
+      </div>
+    </div>
+
+    <button class="launch-btn" id="launch-btn">⚔️ Lancer la partie</button>
+    <div class="foot-note">Flèches au clic droit glissé • Réflexion IA 0.5s • Animation échec et mat</div>
+  </div>
+
+  <script>
+    const sideEl = document.getElementById('cfg-side');
+    const diffEl = document.getElementById('cfg-diff');
+    const boardEl = document.getElementById('cfg-board');
+    const piecesEl = document.getElementById('cfg-pieces');
+    const wpFileEl = document.getElementById('wp-file');
+    const wpStatusEl = document.getElementById('wp-status');
+
+    sideEl.value = localStorage.getItem('jp_chess_side') || 'w';
+    diffEl.value = localStorage.getItem('jp_chess_diff') || '3';
+    boardEl.value = localStorage.getItem('jp_chess_board') || 'sakura';
+    piecesEl.value = localStorage.getItem('jp_chess_pieces') || 'classic';
+
+    function applySavedWallpaper() {
+      const dataUrl = localStorage.getItem('jp_chess_wp_data');
+      const name = localStorage.getItem('jp_chess_wp_name');
+      if (dataUrl) {
+        document.body.style.backgroundImage = `url("${dataUrl}")`;
+        wpStatusEl.innerHTML = `Fond d'écran : <strong>${name || 'Image perso'}</strong>`;
+      } else {
+        document.body.style.backgroundImage = '';
+        wpStatusEl.innerHTML = `Fond d'écran : <strong>Dégradé Japonais</strong>`;
+      }
+    }
+    applySavedWallpaper();
+
+    document.getElementById('wp-pick-btn').addEventListener('click', () => wpFileEl.click());
+
+    wpFileEl.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          localStorage.setItem('jp_chess_wp_data', String(reader.result));
+          localStorage.setItem('jp_chess_wp_name', file.name);
+          applySavedWallpaper();
+        } catch (err) {
+          wpStatusEl.innerHTML = `Image trop lourde pour le stockage local, essaie une image plus légère.`;
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('wp-reset-btn').addEventListener('click', () => {
+      localStorage.removeItem('jp_chess_wp_data');
+      localStorage.removeItem('jp_chess_wp_name');
+      wpFileEl.value = '';
+      applySavedWallpaper();
+    });
+
+    document.getElementById('launch-btn').addEventListener('click', () => {
+      localStorage.setItem('jp_chess_side', sideEl.value);
+      localStorage.setItem('jp_chess_diff', diffEl.value);
+      localStorage.setItem('jp_chess_board', boardEl.value);
+      localStorage.setItem('jp_chess_pieces', piecesEl.value);
+      window.location.href = 'game.html';
+    });
+  </script>
+</body>
+</html>
